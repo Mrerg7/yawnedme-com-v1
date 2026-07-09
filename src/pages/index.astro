@@ -183,19 +183,19 @@ const dateLabel = new Date(publishedDate).toLocaleDateString('en-US', {
           fetchpriority="high"
           decoding="async"
         />
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/75 to-slate-950/40"></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/50 to-transparent"></div>
+        <!-- Light bottom scrim only — keep the hero image visible -->
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/25 to-transparent"></div>
       </div>
 
       <div class="relative max-w-screen-2xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-14 sm:pb-20 pt-10">
-        <div class="max-w-2xl">
+        <div class="max-w-2xl [text-shadow:0_2px_24px_rgb(2_6_23_/_0.55)]">
           <p class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tighter text-white mb-4 sm:mb-5">
-            yawned<span class="text-indigo-400">.me</span>
+            yawned<span class="text-indigo-300">.me</span>
           </p>
           <h1 class="text-3xl sm:text-4xl md:text-5xl font-display font-semibold tracking-tight text-white leading-[1.05] mb-4 sm:mb-5">
             Why do we catch a yawn?
           </h1>
-          <p class="text-base sm:text-lg text-slate-300 max-w-lg mb-7 sm:mb-8 leading-relaxed">
+          <p class="text-base sm:text-lg text-slate-100 max-w-lg mb-7 sm:mb-8 leading-relaxed">
             Contagious yawning is a social behavior driven by your brain’s mirror neuron system and empathy circuits — not just boredom.
           </p>
           <div class="flex flex-wrap items-center gap-3 sm:gap-4">
