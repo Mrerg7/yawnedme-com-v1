@@ -517,24 +517,24 @@ const dateLabel = new Date(publishedDate).toLocaleDateString('en-US', {
     </section>
 
     <!-- Secondary visual band -->
-    <section class="relative border-t border-slate-800 overflow-hidden">
+    <section class="relative border-t border-slate-800 overflow-hidden min-h-[70svh] sm:min-h-[80svh] flex items-end">
       <div class="absolute inset-0" aria-hidden="true">
         <img
           src={ogImage}
           alt=""
-          class="h-full w-full object-cover opacity-40"
+          class="h-full w-full object-cover object-center"
           width="1200"
           height="630"
           loading="lazy"
           decoding="async"
         />
-        <div class="absolute inset-0 bg-slate-950/80"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent"></div>
       </div>
-      <div class="relative max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 text-center">
+      <div class="relative max-w-screen-2xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center [text-shadow:0_2px_24px_rgb(2_6_23_/_0.55)]">
         <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white mb-3">
           Press <kbd class="px-2 py-0.5 rounded-md bg-white/10 border border-white/20 text-indigo-300 text-lg">Y</kbd> to yawn
         </h2>
-        <p class="text-slate-400 max-w-md mx-auto text-sm sm:text-base">
+        <p class="text-slate-100 max-w-md mx-auto text-sm sm:text-base">
           A small keyboard easter egg for the mirror neuron curious.
         </p>
       </div>
