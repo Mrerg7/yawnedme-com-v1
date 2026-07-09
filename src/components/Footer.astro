@@ -1,0 +1,96 @@
+---
+interface Props {
+  salesEmail?: string;
+  publishedDate?: string;
+}
+
+const {
+  salesEmail = 'sales@desertrich.com',
+  publishedDate = 'July 2026',
+} = Astro.props;
+
+const mailto = `mailto:${salesEmail}?subject=${encodeURIComponent('Acquisition Inquiry — yawnedme.com')}`;
+---
+
+<footer class="border-t border-slate-800 bg-slate-950">
+  <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div class="grid md:grid-cols-2 gap-8 sm:gap-10 max-w-4xl mx-auto">
+      <!-- Acquisition CTA -->
+      <div class="relative overflow-hidden rounded-3xl border border-slate-700/80 bg-gradient-to-br from-slate-900 via-slate-950 to-black p-6 sm:p-8">
+        <div
+          class="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-indigo-500/15 blur-3xl"
+          aria-hidden="true"
+        >
+        </div>
+        <div class="relative">
+          <div class="mb-5 inline-flex items-center gap-x-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-[10px] font-semibold tracking-[0.18em] text-indigo-300 uppercase">
+            Premium Domain
+          </div>
+          <h3 class="font-display text-2xl sm:text-[1.7rem] tracking-tight font-semibold text-white mb-3">
+            Domain Available for Acquisition
+          </h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6">
+            <span class="text-slate-200 font-medium">yawnedme.com</span> is a memorable, brandable domain for
+            wellness, neuroscience education, sleep science, or empathy-driven products. Serious inquiries and
+            offers are welcome.
+          </p>
+          <a
+            href={mailto}
+            class="inline-flex items-center gap-x-3 px-6 sm:px-7 py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-2xl text-sm transition-all active:scale-[0.985] shadow-lg shadow-indigo-950/40"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              ></path>
+            </svg>
+            <span>{salesEmail}</span>
+          </a>
+          <p class="mt-3 text-xs text-slate-500">Response within 24 hours · Confidential inquiries</p>
+        </div>
+      </div>
+
+      <!-- Brand + disclaimer -->
+      <div class="flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-x-2.5 mb-4">
+            <div class="w-10 h-10 bg-indigo-600 rounded-2xl flex items-center justify-center shadow-inner">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M12 4C10.5 4 9 5.5 9 7.5C9 9.5 10.5 11 12 11C13.5 11 15 9.5 15 7.5C15 5.5 13.5 4 12 4Z"
+                  fill="#fff"></path>
+                <path
+                  d="M8 14C8 12.5 9 11.5 10.5 11.5H13.5C15 11.5 16 12.5 16 14V18C16 19.5 15 20.5 13.5 20.5H10.5C9 20.5 8 19.5 8 18V14Z"
+                  fill="#fff"></path>
+              </svg>
+            </div>
+            <div>
+              <span class="font-display text-2xl font-semibold tracking-tighter text-white">yawned</span>
+              <span class="font-display text-2xl font-semibold tracking-tighter text-indigo-400">.me</span>
+            </div>
+          </div>
+          <p class="text-slate-500 text-sm leading-relaxed">
+            Offered by <span class="font-medium text-slate-300">DesertRich LLC</span>. All serious offers considered.
+            Escrow.com or equivalent third-party escrow recommended for all transactions.
+          </p>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-slate-800">
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            This website is for demonstration and informational purposes only. It does not constitute an offer of
+            services, a commitment to deploy, or a guarantee of outcomes. All statistics, projections, and references
+            to specific technologies are based on publicly available information as of {publishedDate} and are subject
+            to change.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-slate-500">
+            <span>&copy; {new Date().getFullYear()} yawnedme.com — Premium domain asset.</span>
+            <span class="hidden sm:inline">·</span>
+            <span>Not medical advice</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

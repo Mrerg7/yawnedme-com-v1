@@ -1,0 +1,577 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const [home] = await getCollection('site');
+if (!home) throw new Error('Missing content collection entry: site/home');
+
+const { title, description, ogImage, heroImage, salesEmail, publishedDate } = home.data;
+const siteUrl = Astro.site?.toString() ?? 'https://yawnedme.com/';
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'yawned.me',
+    alternateName: 'yawnedme.com',
+    url: siteUrl,
+    description,
+    inLanguage: 'en-US',
+    publisher: {
+      '@type': 'Organization',
+      name: 'DesertRich LLC',
+      email: salesEmail,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: 'yawnedme.com Premium Domain',
+    description:
+      'Memorable brandable domain for wellness, neuroscience education, sleep science, or empathy-driven products. Available for acquisition.',
+    url: siteUrl,
+    image: ogImage,
+    category: 'Digital Asset / Domain Name',
+    brand: { '@type': 'Brand', name: 'yawnedme.com' },
+    offers: {
+      '@type': 'Offer',
+      url: siteUrl,
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      itemCondition: 'https://schema.org/NewCondition',
+      seller: {
+        '@type': 'Organization',
+        name: 'DesertRich LLC',
+        contactPoint: {
+          '@type': 'ContactPoint',
+          email: salesEmail,
+          contactType: 'sales',
+          availableLanguage: 'English',
+        },
+      },
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: siteUrl,
+    isPartOf: { '@type': 'WebSite', name: 'yawned.me', url: siteUrl },
+    primaryImageOfPage: { '@type': 'ImageObject', url: ogImage },
+    datePublished: publishedDate,
+    dateModified: publishedDate,
+  },
+];
+
+const animals = [
+  { name: 'chimpanzee', label: 'Chimpanzees', level: 'HIGH', blurb: 'Strong evidence of contagious yawning. Respond more to in-group members.', emoji: '🦍' },
+  { name: 'bonobo', label: 'Bonobos', level: 'HIGH', blurb: 'Highly social great apes. Contagious yawning linked to group cohesion.', emoji: '🐒' },
+  { name: 'dog', label: 'Dogs', level: 'HIGH', blurb: 'Unique ability to catch yawns from humans, often responding more to owners.', emoji: '🐕' },
+  { name: 'wolf', label: 'Wolves', level: 'MED', blurb: 'Pack animals with sophisticated social coordination. Contagion supports group vigilance.', emoji: '🐺' },
+  { name: 'lion', label: 'Lions', level: 'MED', blurb: 'Social big cats. Yawning contagion helps coordinate pride activities.', emoji: '🦁' },
+  { name: 'budgie', label: 'Budgerigars', level: 'MED', blurb: 'Social parrots. One of the few bird species with documented contagious yawning.', emoji: '🐦' },
+] as const;
+
+const dateLabel = new Date(publishedDate).toLocaleDateString('en-US', {
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage={ogImage}
+  salesEmail={salesEmail}
+  publishedDate={dateLabel}
+  schemas={schemas}
+>
+  <script slot="head" is:inline src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <style slot="head" is:global>
+    @keyframes particle-float {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx, 40px), var(--dy, -80px)) scale(0); opacity: 0; }
+    }
+    .contagion-particle:nth-child(odd) { --dx: -50px; --dy: -70px; }
+    .contagion-particle:nth-child(even) { --dx: 55px; --dy: -90px; }
+  </style>
+
+  <!-- Navbar -->
+  <nav
+    id="navbar"
+    class="fixed top-0 left-0 right-0 z-50 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-lg transition-all"
+  >
+    <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="py-4 sm:py-5 flex items-center justify-between gap-3">
+        <a href="/" class="flex items-center gap-x-2.5 min-w-0" aria-label="yawned.me home">
+          <div class="w-10 h-10 shrink-0 bg-indigo-600 rounded-2xl flex items-center justify-center shadow-inner">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 4C10.5 4 9 5.5 9 7.5C9 9.5 10.5 11 12 11C13.5 11 15 9.5 15 7.5C15 5.5 13.5 4 12 4Z" fill="#fff"></path>
+              <path d="M8 14C8 12.5 9 11.5 10.5 11.5H13.5C15 11.5 16 12.5 16 14V18C16 19.5 15 20.5 13.5 20.5H10.5C9 20.5 8 19.5 8 18V14Z" fill="#fff"></path>
+            </svg>
+          </div>
+          <div class="leading-none">
+            <span class="font-display text-2xl sm:text-3xl font-semibold tracking-tighter text-white">yawned</span>
+            <span class="font-display text-2xl sm:text-3xl font-semibold tracking-tighter text-indigo-400">.me</span>
+          </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-x-6 lg:gap-x-8 text-sm">
+          <a href="#science" class="hover:text-indigo-400 transition-colors">Science</a>
+          <a href="#animals" class="hover:text-indigo-400 transition-colors">Animals</a>
+          <a href="#insights" class="hover:text-indigo-400 transition-colors">Insights</a>
+          <a href="#lab" class="hover:text-indigo-400 transition-colors">The Lab</a>
+          <a href="#quiz" class="hover:text-indigo-400 transition-colors">Quiz</a>
+        </div>
+
+        <div class="flex items-center gap-x-2 sm:gap-x-3">
+          <button
+            type="button"
+            onclick="window.triggerGlobalYawn?.()"
+            class="hidden sm:inline-flex items-center gap-x-2 px-4 lg:px-5 py-2.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-medium transition-all active:scale-[0.985]"
+          >
+            Catch a Yawn
+          </button>
+          <a
+            href={`mailto:${salesEmail}?subject=${encodeURIComponent('Acquisition Inquiry — yawnedme.com')}`}
+            class="hidden lg:inline-flex items-center px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold transition-all"
+          >
+            Acquire
+          </a>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="md:hidden w-10 h-10 flex items-center justify-center text-slate-400 hover:text-white"
+            aria-label="Open menu"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-slate-800">
+        <div class="flex flex-col gap-1 pt-3 text-sm">
+          <a href="#science" class="px-2 py-2.5 rounded-xl hover:bg-slate-900">Science</a>
+          <a href="#animals" class="px-2 py-2.5 rounded-xl hover:bg-slate-900">Animals</a>
+          <a href="#insights" class="px-2 py-2.5 rounded-xl hover:bg-slate-900">Insights</a>
+          <a href="#lab" class="px-2 py-2.5 rounded-xl hover:bg-slate-900">The Lab</a>
+          <a href="#quiz" class="px-2 py-2.5 rounded-xl hover:bg-slate-900">Quiz</a>
+          <a
+            href={`mailto:${salesEmail}?subject=${encodeURIComponent('Acquisition Inquiry — yawnedme.com')}`}
+            class="mt-2 px-2 py-2.5 rounded-xl bg-indigo-600 text-center font-semibold"
+          >
+            Acquire Domain
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-1">
+    <!-- Hero: full-bleed CF Images -->
+    <header class="relative min-h-[100svh] flex flex-col justify-end overflow-hidden pt-20">
+      <div class="absolute inset-0" aria-hidden="true">
+        <img
+          src={heroImage}
+          alt=""
+          class="h-full w-full object-cover object-center"
+          width="1920"
+          height="1080"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/75 to-slate-950/40"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/50 to-transparent"></div>
+      </div>
+
+      <div class="relative max-w-screen-2xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-14 sm:pb-20 pt-10">
+        <div class="max-w-2xl">
+          <p class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tighter text-white mb-4 sm:mb-5">
+            yawned<span class="text-indigo-400">.me</span>
+          </p>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-display font-semibold tracking-tight text-white leading-[1.05] mb-4 sm:mb-5">
+            Why do we catch a yawn?
+          </h1>
+          <p class="text-base sm:text-lg text-slate-300 max-w-lg mb-7 sm:mb-8 leading-relaxed">
+            Contagious yawning is a social behavior driven by your brain’s mirror neuron system and empathy circuits — not just boredom.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+            <a
+              href="#lab"
+              class="inline-flex items-center gap-x-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 transition-all font-semibold text-white"
+            >
+              Try the Yawn Lab
+            </a>
+            <a
+              href="#science"
+              class="inline-flex items-center px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl border border-white/20 hover:bg-white/5 transition-all font-medium text-white"
+            >
+              Explore the Science
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live stats -->
+    <div class="bg-slate-900/80 border-y border-slate-800 py-3">
+      <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap justify-center sm:justify-between items-center gap-x-8 gap-y-3 text-sm">
+          <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <div>
+              <span class="font-mono text-emerald-400 font-semibold" id="global-yawns">124,873</span>
+              <span class="text-slate-500 ml-1.5 text-[10px] sm:text-xs tracking-wider">YAWNS TODAY</span>
+            </div>
+            <div class="hidden sm:block h-3 w-px bg-slate-700"></div>
+            <div>
+              <span class="font-mono text-amber-400 font-semibold" id="session-yawns">0</span>
+              <span class="text-slate-500 ml-1.5 text-[10px] sm:text-xs tracking-wider">THIS SESSION</span>
+            </div>
+          </div>
+          <div class="text-xs text-slate-500">
+            Active in <span class="font-medium text-slate-400">142</span> countries
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lab -->
+    <section id="lab" class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16 pb-12">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-8 gap-4">
+        <div>
+          <div class="uppercase tracking-[2px] text-xs font-semibold text-indigo-400 mb-2">Interactive Experience</div>
+          <h2 class="section-header">The Yawn Lab</h2>
+          <p class="text-slate-400 mt-2 max-w-md text-sm sm:text-base">
+            Click the face and observe how your brain’s mirror system responds.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center">
+          <div class="text-center mb-6">
+            <div class="text-xs tracking-[1.5px] text-indigo-400 font-medium">MIRROR NEURON SIMULATOR</div>
+            <div class="text-xl sm:text-2xl font-semibold tracking-tight mt-1 text-white">Click to trigger a yawn</div>
+          </div>
+          <button
+            type="button"
+            id="lab-yawn-container"
+            class="yawn-face relative w-48 h-48 sm:w-56 sm:h-56 mb-4 bg-transparent border-0 p-0"
+            onclick="window.triggerLabYawn?.(this)"
+            aria-label="Trigger a yawn"
+          >
+            <svg id="lab-yawn-svg" class="w-full h-full" viewBox="0 0 224 224" fill="none" aria-hidden="true">
+              <circle cx="112" cy="108" r="78" fill="#334155" stroke="#475569" stroke-width="14"></circle>
+              <ellipse cx="78" cy="88" rx="13" ry="17" fill="#0f172a"></ellipse>
+              <ellipse cx="146" cy="88" rx="13" ry="17" fill="#0f172a"></ellipse>
+              <ellipse cx="78" cy="88" rx="6" ry="8" fill="#64748b"></ellipse>
+              <ellipse cx="146" cy="88" rx="6" ry="8" fill="#64748b"></ellipse>
+              <path d="M62 68 Q78 62 94 70" fill="none" stroke="#475569" stroke-width="5" stroke-linecap="round"></path>
+              <path d="M130 70 Q146 62 162 68" fill="none" stroke="#475569" stroke-width="5" stroke-linecap="round"></path>
+              <path id="lab-mouth" d="M72 132 Q112 142 152 132" fill="none" stroke="#475569" stroke-width="11" stroke-linecap="round"></path>
+            </svg>
+          </button>
+          <div class="text-center">
+            <div id="lab-status" class="text-sm text-slate-400">Your mirror neurons are ready…</div>
+            <div id="lab-yawn-count" class="font-mono text-xs mt-1 text-indigo-400">
+              Yawns triggered: <span class="font-semibold">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="science-card bg-slate-900 border border-slate-700 rounded-3xl p-6">
+            <div class="font-semibold text-white mb-4">Empathy Gradient</div>
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between"><span>Family / Partner</span><span class="font-mono text-emerald-400">92%</span></div>
+              <div class="flex justify-between"><span>Close Friends</span><span class="font-mono text-amber-400">78%</span></div>
+              <div class="flex justify-between"><span>Acquaintances</span><span class="font-mono text-orange-400">41%</span></div>
+              <div class="flex justify-between"><span>Strangers</span><span class="font-mono text-red-400">19%</span></div>
+            </div>
+            <p class="text-[10px] text-slate-500 mt-5">Stronger social bonds = higher contagion rate</p>
+          </div>
+          <div class="science-card bg-slate-900 border border-slate-700 rounded-3xl p-6">
+            <div class="font-semibold text-white mb-4">Brain Response</div>
+            <div class="space-y-4 text-xs">
+              <div>
+                <div class="flex justify-between mb-1.5"><span>Right IFG</span><span class="font-mono text-violet-400">94%</span></div>
+                <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden"><div class="h-full w-[94%] bg-gradient-to-r from-violet-400 to-indigo-400"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1.5"><span>Inferior Parietal</span><span class="font-mono text-violet-400">81%</span></div>
+                <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden"><div class="h-full w-[81%] bg-gradient-to-r from-violet-400 to-indigo-400"></div></div>
+              </div>
+            </div>
+            <p class="pt-3 text-xs text-slate-400">fMRI activation when viewing yawns</p>
+          </div>
+          <div class="science-card bg-slate-900 border border-slate-700 rounded-3xl p-6 flex flex-col">
+            <div class="font-semibold text-white mb-2">Automatic Simulation</div>
+            <p class="text-sm text-slate-400">
+              Your brain simulates the motor pattern of yawning as if you were performing it — bypassing conscious thought.
+            </p>
+            <div class="mt-auto pt-4 text-xs px-3 py-2 bg-slate-800 rounded-2xl border border-slate-700 text-slate-300">
+              Bypasses high-level cognition
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Science -->
+    <section id="science" class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 border-t border-slate-800">
+      <div class="mb-8 sm:mb-10">
+        <div class="uppercase text-indigo-400 tracking-[2px] text-xs font-semibold">Neuroscience</div>
+        <h2 class="section-header mt-1">Neural Mechanisms</h2>
+        <p class="text-slate-400 max-w-2xl mt-3 text-sm sm:text-base">
+          The primary driver is the <span class="font-semibold text-white">Mirror Neuron System (MNS)</span>.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-12 gap-6">
+        <div class="md:col-span-7 bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8">
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+            Located in the <span class="font-semibold text-white">inferior frontal gyrus</span> and
+            <span class="font-semibold text-white">inferior parietal lobule</span>, these neurons fire both when you
+            perform an action and when you observe someone else performing it.
+          </p>
+          <div class="my-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="border-l-4 border-indigo-500 pl-5">
+              <div class="font-semibold text-white mb-1">Automatic Simulation</div>
+              <p class="text-sm text-slate-400">Seeing a yawn triggers motor empathy — your brain rehearses the yawn pattern.</p>
+            </div>
+            <div class="border-l-4 border-indigo-500 pl-5">
+              <div class="font-semibold text-white mb-1">Brain Activation</div>
+              <p class="text-sm text-slate-400">Yawning faces specifically activate the right IFG; neutral faces do not.</p>
+            </div>
+          </div>
+        </div>
+        <div class="md:col-span-5 bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8">
+          <div class="mb-4">
+            <div class="font-semibold text-white">Mirror Neuron Network</div>
+            <div class="text-xs text-slate-400">Click regions to explore</div>
+          </div>
+          <div class="flex justify-center mb-4">
+            <svg width="260" height="200" viewBox="0 0 260 200" fill="none" class="max-w-full" aria-hidden="true">
+              <path d="M50 80 Q70 35 130 45 Q190 35 210 80 Q230 120 200 155 Q130 175 60 155 Q35 125 50 80" fill="#1e2937" stroke="#475569" stroke-width="8"></path>
+              <ellipse
+                cx="78"
+                cy="115"
+                rx="22"
+                ry="14"
+                fill="#6366f1"
+                fill-opacity="0.25"
+                stroke="#6366f1"
+                stroke-width="2"
+                class="brain-region"
+                onclick="window.highlightBrainRegion?.(this, 'ifg')"
+              ></ellipse>
+              <ellipse
+                cx="165"
+                cy="105"
+                rx="26"
+                ry="18"
+                fill="#6366f1"
+                fill-opacity="0.25"
+                stroke="#6366f1"
+                stroke-width="2"
+                class="brain-region"
+                onclick="window.highlightBrainRegion?.(this, 'ipl')"
+              ></ellipse>
+              <ellipse
+                cx="182"
+                cy="118"
+                rx="18"
+                ry="12"
+                fill="#6366f1"
+                fill-opacity="0.25"
+                stroke="#6366f1"
+                stroke-width="2"
+                class="brain-region"
+                onclick="window.highlightBrainRegion?.(this, 'ifg')"
+              ></ellipse>
+            </svg>
+          </div>
+          <div id="brain-info" class="min-h-[52px] text-sm bg-slate-950 border border-slate-700 rounded-2xl p-4 text-slate-300">
+            <span class="text-indigo-400 font-medium">Click a highlighted region</span> to learn more.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empathy -->
+    <section class="border-t border-slate-800 bg-slate-900/40">
+      <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+        <div class="mb-8">
+          <div class="uppercase text-indigo-400 tracking-[2px] text-xs font-semibold">Social Neuroscience</div>
+          <h2 class="section-header">The Empathy Connection</h2>
+          <p class="mt-2 text-slate-400 max-w-xl text-sm sm:text-base">
+            Contagious yawning is widely considered a behavioral marker for empathy and social bonding.
+          </p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="science-card bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-7">
+            <h3 class="font-semibold text-xl tracking-tight mb-3 text-white">Social Bonding</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              You’re far more likely to catch a yawn from family and close friends than from strangers — an empathic gradient.
+            </p>
+          </div>
+          <div class="science-card bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-7">
+            <h3 class="font-semibold text-xl tracking-tight mb-3 text-white">Developmental Milestone</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Contagious yawning typically emerges around age 4–5, coinciding with Theory of Mind development.
+            </p>
+          </div>
+          <div class="science-card bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-7">
+            <h3 class="font-semibold text-xl tracking-tight mb-3 text-white">Auditory Triggers</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Hearing a yawn can trigger the response too — supporting emotional connection over pure visual mimicry.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animals -->
+    <section id="animals" class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 border-t border-slate-800">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <div class="uppercase tracking-[2px] text-xs font-semibold text-indigo-400">Comparative Behavior</div>
+          <h2 class="section-header">Contagious Yawning in Animals</h2>
+        </div>
+        <p class="max-w-sm text-slate-400 text-sm">
+          Contagious yawning appears restricted to highly social species with complex group dynamics.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+        {
+          animals.map((a) => (
+            <button
+              type="button"
+              class="animal-card text-left cursor-pointer bg-slate-900 border border-slate-700 hover:border-indigo-600/60 rounded-3xl p-4 sm:p-5"
+              onclick={`window.yawnWithAnimal?.(this, '${a.name}')`}
+            >
+              <div class="flex justify-between items-start gap-2">
+                <div>
+                  <div class="text-3xl sm:text-4xl mb-2 sm:mb-3" aria-hidden="true">
+                    {a.emoji}
+                  </div>
+                  <div class="font-semibold text-white text-sm sm:text-base">{a.label}</div>
+                </div>
+                <div class="text-emerald-400 text-[10px] sm:text-xs font-mono">{a.level}</div>
+              </div>
+              <p class="text-xs text-slate-400 mt-2 sm:mt-3 leading-snug">{a.blurb}</p>
+            </button>
+          ))
+        }
+      </div>
+      <div class="mt-8 bg-slate-900 border border-slate-700 rounded-3xl px-5 sm:px-7 py-5 text-sm flex flex-col md:flex-row gap-2 md:gap-4">
+        <div class="font-medium text-white shrink-0">Evolutionary Function:</div>
+        <div class="text-slate-400">
+          Contagious yawning likely supports <span class="font-semibold text-white">group vigilance</span>, synchronizing alertness for rest or hunting.
+        </div>
+      </div>
+    </section>
+
+    <!-- Insights + chart -->
+    <section id="insights" class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 border-t border-slate-800">
+      <div class="mb-8">
+        <div class="uppercase tracking-[2px] text-xs font-semibold text-indigo-400">Clinical Research</div>
+        <h2 class="section-header">Autism Spectrum Insights</h2>
+        <p class="mt-2 max-w-2xl text-slate-400 text-sm sm:text-base">
+          The yawn–empathy link has informed ASD research — findings are nuanced.
+        </p>
+      </div>
+      <div class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8">
+          <div class="uppercase text-xs tracking-widest text-rose-400 font-semibold mb-4">Key Finding</div>
+          <h3 class="font-semibold text-xl sm:text-2xl tracking-tight mb-4 text-white">Reduced Susceptibility — But Why?</h3>
+          <p class="text-slate-300 text-sm sm:text-[15px] leading-relaxed mb-4">
+            Early studies suggested children with ASD do not exhibit contagious yawning.
+          </p>
+          <div class="bg-slate-950 border-l-4 border-rose-500 pl-5 py-2">
+            <p class="text-sm text-slate-300">
+              Later work points to <span class="font-semibold text-white">reduced attention to the eye region</span> rather than a lack of empathy itself.
+            </p>
+          </div>
+        </div>
+        <div class="lg:col-span-7 bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8">
+          <div class="uppercase tracking-widest text-xs text-teal-400 font-semibold mb-2">Recent Research</div>
+          <h3 class="font-semibold text-xl sm:text-2xl tracking-tight text-white">The Oxytocin Factor</h3>
+          <p class="mt-4 text-slate-300 text-sm sm:text-base">
+            Contagious yawning in children with ASD is positively predicted by blood <span class="font-semibold text-white">oxytocin</span> levels.
+          </p>
+          <div class="mt-6 bg-slate-950 rounded-2xl p-5 text-sm text-slate-300">
+            Children with higher oxytocin levels yawn at similar rates to neurotypical peers — suggesting the mirror mechanism is largely intact but modulated by social neurochemistry.
+          </div>
+        </div>
+      </div>
+      <div class="mt-6 bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8">
+        <div class="font-semibold text-white mb-1">Contagious Yawning Rates by Group</div>
+        <div class="text-xs text-slate-500 mb-5">Illustrative data based on published findings</div>
+        <div class="h-56 sm:h-64 max-w-2xl">
+          <canvas id="yawnChart" aria-label="Bar chart of contagious yawning rates"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secondary visual band -->
+    <section class="relative border-t border-slate-800 overflow-hidden">
+      <div class="absolute inset-0" aria-hidden="true">
+        <img
+          src={ogImage}
+          alt=""
+          class="h-full w-full object-cover opacity-40"
+          width="1200"
+          height="630"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="absolute inset-0 bg-slate-950/80"></div>
+      </div>
+      <div class="relative max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 text-center">
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white mb-3">
+          Press <kbd class="px-2 py-0.5 rounded-md bg-white/10 border border-white/20 text-indigo-300 text-lg">Y</kbd> to yawn
+        </h2>
+        <p class="text-slate-400 max-w-md mx-auto text-sm sm:text-base">
+          A small keyboard easter egg for the mirror neuron curious.
+        </p>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz" class="border-t border-slate-800 bg-slate-900/60">
+      <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+        <div class="max-w-3xl mx-auto">
+          <div class="text-center mb-8">
+            <div class="uppercase tracking-[2px] text-xs font-semibold text-indigo-400">Self-Assessment</div>
+            <h2 class="section-header mt-2">How Strong Is Your Yawn Reflex?</h2>
+            <p class="text-slate-400 mt-3 text-sm sm:text-base">
+              A short quiz estimating susceptibility to contagious yawning.
+            </p>
+          </div>
+          <div class="bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8 md:p-10">
+            <div id="quiz-questions"></div>
+            <div id="quiz-result" class="hidden text-center py-4">
+              <div id="result-score" class="text-6xl font-display font-bold text-indigo-400 mb-2"></div>
+              <div id="result-label" class="text-2xl font-semibold tracking-tight mb-4 text-white"></div>
+              <div id="result-description" class="text-slate-300 max-w-md mx-auto text-[15px]"></div>
+              <button
+                type="button"
+                onclick="window.resetQuiz?.()"
+                class="mt-8 px-6 py-3 rounded-2xl border border-slate-600 hover:bg-slate-800 text-sm font-medium transition-colors"
+              >
+                Retake Quiz
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    import '../scripts/yawn-lab.ts';
+  </script>
+</BaseLayout>
