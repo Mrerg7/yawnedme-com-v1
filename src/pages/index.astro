@@ -5,8 +5,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const [home] = await getCollection('site');
 if (!home) throw new Error('Missing content collection entry: site/home');
 
-const { title, description, ogImage, heroImage, salesEmail, publishedDate } = home.data;
+const { title, description, ogImage, heroImage, salesEmail, listingPrice, publishedDate } = home.data;
 const siteUrl = Astro.site?.toString() ?? 'https://yawnedme.com/';
+const priceValidUntil = '2027-08-05';
 
 const schemas = [
   {
@@ -36,9 +37,43 @@ const schemas = [
     offers: {
       '@type': 'Offer',
       url: siteUrl,
+      price: listingPrice,
       priceCurrency: 'USD',
+      priceValidUntil,
       availability: 'https://schema.org/InStock',
       itemCondition: 'https://schema.org/NewCondition',
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: {
+          '@type': 'MonetaryAmount',
+          value: 0,
+          currency: 'USD',
+        },
+        shippingDestination: {
+          '@type': 'DefinedRegion',
+          addressCountry: 'US',
+        },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 0,
+            maxValue: 3,
+            unitCode: 'DAY',
+          },
+          transitTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 0,
+            maxValue: 7,
+            unitCode: 'DAY',
+          },
+        },
+      },
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'US',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+      },
       seller: {
         '@type': 'Organization',
         name: 'DesertRich LLC',

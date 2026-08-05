@@ -8,6 +8,8 @@ const site = defineCollection({
     ogImage: z.string().url(),
     heroImage: z.string().url(),
     salesEmail: z.string().email(),
+    /** Listed acquisition price (USD) for structured data; offers above/below welcome. */
+    listingPrice: z.number().positive(),
     publishedDate: z.string(),
   }),
 });
